@@ -93,9 +93,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px 48px; }
 
 /* Selected publications on the home page */
 .hl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.hcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 132px minmax(0, 1fr); text-decoration: none; color: inherit; transition: transform .15s ease, border-color .15s ease; }
+.hcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; transition: transform .15s ease, border-color .15s ease; }
 .hcard:hover { transform: translateY(-2px); border-color: var(--navy); }
-.hcard img { width: 100%; height: 100%; min-height: 170px; object-fit: cover; object-position: top; border-right: 1px solid var(--line); background: var(--tint); }
+.hcard img { width: 100%; height: 200px; object-fit: contain; padding: 12px; box-sizing: border-box; border-bottom: 1px solid var(--line); background: var(--tint); }
 .hcard .b { padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
 .hcard h3 { font-family: var(--sans); font-size: 15.5px; font-weight: 600; line-height: 1.4; }
 .hcard .v { font-size: 13.5px; font-style: italic; color: var(--muted); margin: 0; }
@@ -221,7 +221,7 @@ h3.group { font-family: var(--serif); font-size: 22px; margin-top: 10px; }
   .socials { border-left: 0; padding-left: 0; }
   .p, .row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 18px; }
   .list { padding: 4px 18px; } .list > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .hcard { grid-template-columns: 96px minmax(0, 1fr); }
+  .hcard img { height: 170px; }
   .hero { min-height: calc(100svh - 150px); }
 }
 @media (prefers-reduced-motion: reduce) { .btn, .hcard, .down, #v-research .pillar { transition: none; } #v-research .pillar, #v-research .pillar .tag, #v-research .foundation, .pillar::after { animation: none !important; } #v-research .pillar:hover { transform: none; } }
