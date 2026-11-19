@@ -55,6 +55,16 @@ svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-widt
 #net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .page { position: relative; z-index: 1; }
 
+/* Home-only video background (my_folder/home-bg.mp4); a soft Alice Blue wash keeps the text readable */
+.homebg { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none; }
+.homebg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Oxford Blue tint: "color" blending keeps the foam's light and shade but takes the navy hue */
+.homebg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--navy); mix-blend-mode: color; opacity: .65; }
+.homebg::after { content: ""; position: absolute; inset: 0; z-index: 2;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in srgb, var(--alice) 82%, transparent), color-mix(in srgb, var(--alice) 50%, transparent)); }
+body.home .homebg { display: block; }
+body.home #net { display: none; }
+
 /* Header */
 header {
   position: sticky; top: 0; z-index: 10;
@@ -229,6 +239,9 @@ h3.group { font-family: var(--serif); font-size: 22px; margin-top: 10px; }
 </head>
 <body>
 <canvas id="net" aria-hidden="true"></canvas>
+<div class="homebg" aria-hidden="true">
+  <video id="homevid" src="my_folder/home-bg.mp4" poster="my_folder/home-bg.jpg" muted loop playsinline preload="auto"></video>
+</div>
 
 <div class="page">
 <header>
@@ -576,6 +589,10 @@ function route() {
   VIEWS.forEach(function (n) { document.getElementById("v-" + n).hidden = n !== v; });
   document.querySelectorAll("nav.menu a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + v); });
   window.scrollTo(0, 0);
+  document.body.classList.toggle("home", v === "home");
+  var vid = document.getElementById("homevid");
+  if (v === "home" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { var pr = vid.play(); if (pr) pr.catch(function () {}); }
+  else vid.pause();
 }
 window.addEventListener("hashchange", route);
 route();
@@ -595,7 +612,7 @@ route();
   var W, H, dpr, rgb;
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = c.clientWidth; H = c.clientHeight;
+    W = window.innerWidth; H = window.innerHeight;  /* not clientWidth: the canvas is hidden on Home */
     c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     rgb = getComputedStyle(document.documentElement).getPropertyValue("--net").trim();
   }
