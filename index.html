@@ -98,8 +98,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px 48px; }
 }
 .down.show, .down:focus-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
 .down:hover { border-color: var(--navy); }
+.down.fixed { position: fixed; bottom: 18px; z-index: 5; box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--navy) 50%, transparent); }
 .down svg { width: 22px; height: 22px; }
-@media (hover: none) { .down { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); } }
+@media (hover: none) { .down { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); } .down.away { opacity: 0; pointer-events: none; } }
 
 /* Selected publications on the home page */
 .hl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -120,43 +121,88 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px 48px; }
 .sec { padding: 40px 0 56px; display: grid; gap: 22px; }
 .sec > h2 { font-size: clamp(28px, 3.6vw, 36px); }
 .sec > .lead { color: var(--muted); margin: -12px 0 0; }
+#v-research .sec { padding-top: 24px; gap: 16px; }
+/* First screen of Research shows only the heading and the temple; the pillar details start below the fold.
+   Height = screen minus the 64px header and the section's top padding. */
+.r-first { min-height: calc(100vh - 88px); min-height: calc(100svh - 88px); display: grid; grid-template-rows: auto auto 1fr; gap: 16px; align-content: start; }
+.r-first > h2 { font-size: clamp(28px, 3.6vw, 36px); }
+.r-first > .lead { color: var(--muted); margin: -12px 0 0; }
+.r-first .temple { align-self: center; }
+/* Short laptop screens: tighten the temple so the whole diagram fits without scrolling */
+@media (min-width: 861px) and (max-height: 820px) {
+  #v-research .sec { padding-top: 8px; gap: 10px; }
+  .r-first { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); gap: 10px; }
+  .r-first > h2 { font-size: 28px; }
+  .roof { padding-top: 22px; padding-bottom: 8px; }
+  .shaft { padding: 12px 12px; gap: 6px; margin: 3px 3%; }
+  .shaft .tags { gap: 4px; }
+  .shaft p { font-size: 13.5px; line-height: 1.45; }
+}
 
-/* Research: a temple. Roof = the vision, three columns = the pillars, steps = the shared objective.
-   Column shades are Oxford Blue mixed with Alice Blue (--c), lightest on the left. */
-.temple { max-width: 1040px; margin: 8px auto 0; display: grid; }
-.roof { position: relative; display: grid; place-items: center; text-align: center; padding: 56px 18% 34px;
+/* Research: a temple. Roof = the shared objective, three columns = the pillars, steps = the base.
+   All columns share one shade (--c): Oxford Blue mixed with a little Alice Blue. */
+.temple { max-width: 1120px; width: 100%; margin: 0 auto; display: grid; }
+.roof { position: relative; display: grid; place-items: center; text-align: center; padding: 34px 18% 14px;
   background: var(--navy); color: var(--alice); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .roof .k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
-.roof h3 { color: var(--alice); font-size: clamp(20px, 2.6vw, 30px); line-height: 1.2; margin-top: 4px; }
-.beam { height: 12px; background: var(--navy); margin-top: 6px; border-radius: 3px; }
-.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 4vw, 48px); padding: 0 clamp(8px, 3vw, 36px); margin-top: 10px; }
+.roof h3 { color: var(--alice); font-size: clamp(19px, 2.1vw, 25px); line-height: 1.2; margin-top: 2px; max-width: 15em; }
+.beam { height: 10px; background: var(--navy); margin-top: 5px; border-radius: 3px; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); padding: 0 clamp(8px, 2vw, 24px); margin-top: 8px; }
 .col { --c: color-mix(in srgb, var(--navy) 62%, var(--alice)); display: grid; grid-template-rows: auto 1fr auto; }
-.col:nth-child(2) { --c: color-mix(in srgb, var(--navy) 80%, var(--alice)); }
-.col:nth-child(3) { --c: var(--navy); }
-.col .cap, .col .foot { display: grid; gap: 4px; justify-items: center; }
-.col .cap i, .col .foot i { display: block; height: 9px; border-radius: 5px; background: var(--c); }
+.col .cap, .col .foot { display: grid; gap: 3px; justify-items: center; }
+.col .cap i, .col .foot i { display: block; height: 7px; border-radius: 5px; background: var(--c); }
 .col .cap i:first-child { width: 100%; } .col .cap i:last-child { width: 88%; }
 .col .foot i:first-child { width: 88%; } .col .foot i:last-child { width: 100%; }
-.shaft { background: var(--c); color: var(--alice); margin: 4px 7%; padding: 24px 20px 22px; display: grid; gap: 12px; align-content: start; text-align: center;
+.shaft { background: var(--c); color: var(--alice); margin: 3px 5%; padding: 16px 18px; display: grid; gap: 8px; align-content: start; text-align: center;
   background-image: repeating-linear-gradient(90deg, transparent 0 22%, color-mix(in srgb, var(--alice) 7%, transparent) 22% 23%); }
-.shaft h3 { color: var(--alice); font-size: clamp(22px, 2.3vw, 27px); line-height: 1.1; }
-.shaft .q { font-family: var(--serif); font-style: italic; font-size: 16.5px; margin: 0; opacity: .9; }
-.shaft p { margin: 0; font-size: 15px; line-height: 1.6; }
+.shaft h3 { color: var(--alice); font-size: clamp(20px, 2vw, 24px); line-height: 1.1; }
+.shaft .q { font-family: var(--serif); font-style: italic; font-size: 15.5px; line-height: 1.35; margin: 0; opacity: .9; }
+.shaft p { margin: 0; font-size: 14px; line-height: 1.5; }
 .shaft .tags { justify-content: center; }
 .shaft .tag { background: transparent; color: var(--alice); border-color: color-mix(in srgb, var(--alice) 45%, transparent); }
-.steps { display: grid; margin-top: 8px; }
-.steps .step1 { height: 10px; background: color-mix(in srgb, var(--navy) 80%, var(--alice)); border-radius: 4px 4px 0 0; margin: 0 2%; }
-.foundation { background: var(--navy); color: var(--alice); border-radius: 4px 4px 14px 14px; padding: 18px 28px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: center; }
-.foundation h3 { color: var(--alice); font-size: 22px; }
-.foundation .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; display: block; margin-bottom: 4px; font-family: var(--sans); }
-.foundation p { margin: 0; }
+a.col { text-decoration: none; color: inherit; cursor: pointer; border-radius: 6px; }
+a.col:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+.shaft .go { font-family: var(--sans); font-size: .7em; display: inline-block; opacity: .65; transition: transform .2s ease, opacity .2s ease; }
+a.col:hover .go, a.col:focus-visible .go { transform: translateX(4px); opacity: 1; }
+.steps { display: grid; margin-top: 6px; }
 
-/* Research animations: the roof settles, the columns rise one after another, the steps follow,
-   and a slow sheen crosses the steps. Replays each time the tab opens. */
+/* Pillar detail pages (#assessment, #transition, #decision) */
+.pd { display: grid; gap: 24px; padding-top: 48px; }
+.back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; text-decoration: none; color: var(--muted); justify-self: start; }
+.back:hover { color: var(--navy); }
+.pd-hero { background: color-mix(in srgb, var(--navy) 62%, var(--alice)); color: var(--alice); border-radius: 14px 14px 4px 4px; border-top: 8px solid var(--navy);
+  padding: 28px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: center; }
+.pd-hero .k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.pd-hero h2 { color: var(--alice); font-size: clamp(30px, 4vw, 42px); margin-top: 2px; }
+.pd-hero .q { font-family: var(--serif); font-style: italic; font-size: 19px; margin: 6px 0 12px; opacity: .92; }
+.pd-hero p { margin: 0; max-width: 62ch; }
+.pd-hero img { width: 100%; max-height: 240px; object-fit: contain; background: var(--alice); border-radius: 8px; padding: 8px; box-sizing: border-box; }
+.pd h3.group { margin: 0; }
+.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.mgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mcard { background: var(--card); border: 1px solid var(--line); border-top: 4px solid color-mix(in srgb, var(--navy) 62%, var(--alice)); border-radius: 10px; padding: 20px 22px; display: grid; gap: 8px; align-content: start; }
+.mcard .n { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.mcard h4 { margin: 0; font-family: var(--sans); font-size: 17px; font-weight: 600; color: var(--navy); }
+.mcard p { margin: 0; font-size: 15px; }
+.mcard ul { margin: 0; padding-left: 18px; font-size: 15px; display: grid; gap: 4px; }
+.mcard .src { font-size: 13.5px; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.stat { background: var(--tint); border-radius: 8px; padding: 6px 10px; font-size: 13px; line-height: 1.3; color: var(--ink); }
+.stat b { display: block; font-family: var(--mono); font-size: 16px; color: var(--navy); }
+.now { background: var(--navy); color: var(--alice); border-radius: 14px; padding: 22px 26px; display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.now h3 { color: var(--alice); font-size: 21px; }
+.now .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; display: block; margin-bottom: 4px; }
+.now p { margin: 0 0 8px; } .now p:last-child { margin-bottom: 0; }
+.now ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.pnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.steps .step1 { height: 8px; background: color-mix(in srgb, var(--navy) 80%, var(--alice)); border-radius: 4px 4px 0 0; margin: 0 2%; }
+.steps .step2 { height: 12px; background: var(--navy); border-radius: 3px; }
+
+/* Research animations: the roof settles, the columns rise one after another, the steps come first. Replays each time the tab opens. */
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
-@keyframes sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 #v-research .steps { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
 #v-research .col { animation: rise .6s cubic-bezier(.2,.7,.2,1) .2s both; transition: transform .25s ease, filter .25s ease; }
 #v-research .col:nth-child(2) { animation-delay: .35s; }
@@ -164,9 +210,6 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px 48px; }
 #v-research .roof, #v-research .beam { animation: drop .6s cubic-bezier(.2,.7,.2,1) .75s both; }
 #v-research .shaft .tag { animation: pop .4s ease 1.1s both; }
 #v-research .col:hover { transform: translateY(-6px); filter: drop-shadow(0 14px 16px color-mix(in srgb, var(--navy) 30%, transparent)); }
-#v-research .foundation {
-  background-image: linear-gradient(100deg, transparent 35%, color-mix(in srgb, var(--alice) 12%, transparent) 50%, transparent 65%);
-  background-size: 250% 100%; background-repeat: no-repeat; animation: sheen 7s linear 1.5s infinite; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; background: var(--card); }
 .flag { font-size: 12px; font-weight: 600; color: var(--navy); background: var(--tint); border-radius: 999px; padding: 1px 10px; }
@@ -227,11 +270,15 @@ h3.group { font-family: var(--serif); font-size: 22px; margin-top: 10px; }
 .socials a:hover { background: var(--tint); }
 
 @media (max-width: 860px) {
-  .foundation { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 20px; }
   .roof { padding: 84px 6% 18px; }
   .roof h3 { font-size: 18px; max-width: 15em; }
   .roof .k { font-size: 10.5px; }
   .cols { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0; }
+  .down.fixed { display: none; } /* the stacked temple already scrolls on phones */
+  .pd-hero { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; }
+  .pd-hero img { max-height: 200px; }
+  .mgrid, .mgrid.two, .now { grid-template-columns: minmax(0, 1fr); }
+  .now { gap: 10px; padding: 20px; }
   .shaft { margin: 4px 5%; }
   .contact, .hl { grid-template-columns: minmax(0, 1fr); }
 }
@@ -245,7 +292,7 @@ h3.group { font-family: var(--serif); font-size: 22px; margin-top: 10px; }
   .hcard img { height: 170px; }
   .hero { min-height: calc(100svh - 150px); }
 }
-@media (prefers-reduced-motion: reduce) { .btn, .hcard, .down, #v-research .col { transition: none; } #v-research .col, #v-research .roof, #v-research .beam, #v-research .steps, #v-research .shaft .tag, #v-research .foundation { animation: none !important; } #v-research .col:hover { transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .hcard, .down, #v-research .col { transition: none; } #v-research .col, #v-research .roof, #v-research .beam, #v-research .steps, #v-research .shaft .tag { animation: none !important; } #v-research .col:hover { transform: none; filter: none; } }
 </style>
 </head>
 <body>
@@ -287,7 +334,7 @@ h3.group { font-family: var(--serif); font-size: 22px; margin-top: 10px; }
         <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn ghost" href="#research">Research directions</a>
     </div>
-    <button class="down" id="down" type="button" aria-label="Scroll to selected publications" title="Selected publications">
+    <button class="down" id="down" data-target="selected" type="button" aria-label="Scroll to selected publications" title="Selected publications">
       <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
     </button>
   </section>
@@ -301,52 +348,140 @@ h3.group { font-family: var(--serif); font-size: 22px; margin-top: 10px; }
 <!-- RESEARCH -->
 <div class="view" id="v-research" hidden>
   <section class="sec">
+    <div class="r-first">
     <h2>Research</h2>
-    <p class="lead">Three connected pillars for resilient and sustainable wastewater infrastructure: understand what is happening, test what could change, and decide what to do.</p>
+    <p class="lead">Three connected pillars for resilient and sustainable wastewater infrastructure.</p>
 
     <div class="temple">
-      <div class="roof"><span class="k">Research vision</span><h3>Resilient and sustainable wastewater infrastructure</h3></div>
+      <div class="roof"><span class="k">Shared objective</span><h3>Infrastructure planning, policy &amp; implementation</h3></div>
       <div class="beam" aria-hidden="true"></div>
       <div class="cols">
-      <article class="col">
+      <a class="col" href="#assessment" aria-label="Assessment: read more">
         <div class="cap" aria-hidden="true"><i></i><i></i></div>
         <div class="shaft">
-          <h3>Assessment</h3>
+          <h3>Assessment <span class="go" aria-hidden="true">→</span></h3>
           <p class="q">What is happening?</p>
           <p>Understand the system as it is now: how it performs, what its impacts are and where the risks lie. Find the patterns and relationships in the data, then the reasons behind them, using data analysis, data-driven models and network analysis.</p>
           <div class="tags"><span class="tag">Process-based model</span><span class="tag">Machine learning</span><span class="tag">Data analysis</span><span class="tag">Network analysis</span></div>
         </div>
         <div class="foot" aria-hidden="true"><i></i><i></i></div>
-      </article>
-      <article class="col">
+      </a>
+      <a class="col" href="#transition" aria-label="Transition: read more">
         <div class="cap" aria-hidden="true"><i></i><i></i></div>
         <div class="shaft">
-          <h3>Transition</h3>
+          <h3>Transition <span class="go" aria-hidden="true">→</span></h3>
           <p class="q">What could change, and does the change make sense?</p>
           <p>New treatment and resource-recovery technologies each come with trade-offs. Working with experimental teams, I use life cycle assessment and techno-economic analysis to ask whether a change really cuts pollution and whether anyone can afford it.</p>
           <div class="tags"><span class="tag">LCA</span><span class="tag">TEA</span></div>
         </div>
         <div class="foot" aria-hidden="true"><i></i><i></i></div>
-      </article>
-      <article class="col">
+      </a>
+      <a class="col" href="#decision" aria-label="Decision: read more">
         <div class="cap" aria-hidden="true"><i></i><i></i></div>
         <div class="shaft">
-          <h3>Decision</h3>
+          <h3>Decision <span class="go" aria-hidden="true">→</span></h3>
           <p class="q">What should we do?</p>
           <p>Use multi-objective optimisation to find designs and changes that balance cost, sustainability and resilience, and make decisions under uncertainty, especially about future climate, that still hold when conditions change.</p>
           <div class="tags"><span class="tag">Uncertainty</span><span class="tag">Optimisation</span></div>
         </div>
         <div class="foot" aria-hidden="true"><i></i><i></i></div>
-      </article>
+      </a>
       </div>
       <div class="steps">
         <div class="step1" aria-hidden="true"></div>
-        <div class="foundation">
-          <div><span class="k">Shared objective</span><h3>Infrastructure planning, policy &amp; implementation</h3></div>
-          <p>All three pillars serve one goal: evidence that helps plan, regulate and build wastewater infrastructure that is resilient and sustainable.</p>
-        </div>
+        <div class="step2" aria-hidden="true"></div>
       </div>
     </div>
+    <button class="down fixed" data-pillar="assessment" type="button" aria-label="Scroll to the pillar details" title="Pillar details">
+      <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    </div>
+
+    <!-- PILLAR DETAIL: ASSESSMENT -->
+    <section class="pd" id="p-assessment">
+    <div class="pd-hero">
+      <div><span class="k">Pillar 01</span><h2>Assessment</h2><p class="q">What is happening?</p><p>Understand the system as it is now: how it performs, what its impacts are and where the risks lie. The goal is to find the patterns and relationships in the data, then work out why they happen.</p></div>
+      <img src="my_folder/Front%20Cover.jpeg" alt="Front cover of Frontiers of Environmental Science &amp; Engineering featuring the online machine learning study" loading="lazy">
+    </div>
+    <h3 class="group">Methods</h3>
+    <div class="mgrid">
+      <article class="mcard"><span class="n">01</span><h4>Data analysis</h4>
+        <p>Looking carefully at what the data already collected by treatment plants can tell us.</p>
+        <p>When the COVID-19 lockdowns began, the inflow at two Ontario plants became more stable, with fewer peaks and outliers, and in the first week weekday flow patterns looked like weekends: people were living on a weekend schedule.</p>
+        <p class="src">Environ. Sci.: Water Res. Technol., 2023</p></article>
+      <article class="mcard"><span class="n">02</span><h4>Data-driven models</h4>
+        <p>Machine learning that predicts what is coming, such as how much wastewater will reach a plant tomorrow and what it will contain.</p>
+        <ul><li>Random forest, XGBoost and LSTM models for influent flow and characteristics</li><li>One-step and multi-step forecasts using rainfall, temperature and calendar features</li><li>Online learning that adapts during unprecedented emergencies</li></ul>
+        <p class="src">Front cover story, Frontiers of Environmental Science &amp; Engineering, 2023</p></article>
+      <article class="mcard"><span class="n">03</span><h4>Network analysis</h4>
+        <p>Drawing related things as a network to see the structure behind a complex system.</p>
+        <ul><li><b>Bisphenol A</b>: how the features of a contamination model depend on each other</li><li><b>Protein structure</b>: how a perturbation passes from one residue to another</li><li><b>Public comments</b>: which words communities link with water, analysed with large language models, as a window on social licence to operate</li></ul></article>
+    </div>
+    <div class="now">
+      <div><span class="k">Now at Oxford</span><h3>How does climate change affect sewer overflows?</h3></div>
+      <div>
+        <p>The first objective of my Marie Skłodowska-Curie project is a validated model of how climate change affects storm overflows in England, ready for future climate projections.</p>
+        <ul><li>Built a CSO Explorer that lines up 14,360 storm overflows with hourly radar rainfall, river flow and groundwater for every hour of 2024–25</li><li>Asking where and when overflows spill, how much rain triggers a spill, whether wet ground lowers that trigger, and why 43% of spills start in a dry hour</li></ul>
+      </div>
+    </div>
+      <a class="back" href="#research">↑ Back to the three pillars</a>
+    </section>
+
+    <!-- PILLAR DETAIL: TRANSITION -->
+    <section class="pd" id="p-transition">
+    <div class="pd-hero">
+      <div><span class="k">Pillar 02</span><h2>Transition</h2><p class="q">What could change, and does the change make sense?</p><p>Many new technologies aim to improve conventional wastewater treatment. A technology that looks good in the lab can still be bad for the environment or too expensive to build, so I work with experimental teams and test whether a change is worth making.</p></div>
+      <img src="my_folder/nature%20water.jpg" alt="Treatment configurations modelled for the US wastewater greenhouse gas benchmark" loading="lazy">
+    </div>
+    <h3 class="group">Approach</h3>
+    <div class="mgrid">
+      <article class="mcard"><span class="n">LCA</span><h4>Does it really cut pollution?</h4>
+        <p>Life cycle assessment follows a technology over its whole life, from raw materials to disposal, through goal and scope, inventory, impact assessment and interpretation with uncertainty analysis.</p></article>
+      <article class="mcard"><span class="n">TEA</span><h4>Can anyone afford it?</h4>
+        <p>Techno-economic analysis estimates what a technology would cost if it were made in bulk, and whether a real treatment plant could pay for it.</p></article>
+      <article class="mcard"><span class="n">Early</span><h4>Why do this early?</h4>
+        <p>Running the numbers while a technology is still being developed shows the team what to fix while changes are still cheap, so LCA and TEA guide the design instead of judging it at the end.</p></article>
+    </div>
+    <h3 class="group">Case studies</h3>
+    <div class="mgrid two">
+      <article class="mcard"><span class="n">Product level</span><h4>Sponge-based adsorbents for oil and phosphorus recovery</h4>
+        <p>With Prof. Vinayak Dravid’s group at Northwestern, which developed the sorbents: does a reusable sponge beat conventional sorbents once its full service life is counted?</p>
+        <ul><li>Cradle-to-gate results are not enough: what counts is the impact per cubic metre treated or per kilogram recovered</li><li>Regeneration sets a floor on the footprint, so reuse is necessary but not sufficient</li><li>Sorption capacity is decisive for competing with conventional methods</li></ul></article>
+      <article class="mcard"><span class="n">Plant level</span><h4>An integrated 10 MGD municipal resource-recovery plant</h4>
+        <p>An anaerobic membrane bioreactor with combined heat and power, hydrothermal carbonisation of sludge, and nitrogen and phosphorus recovery, which returns clean water, energy, hydrochar and fertiliser.</p>
+        <div class="stats"><span class="stat"><b>1.11</b>kg CO₂-eq per m³</span><span class="stat"><b>$1.24</b>levelised cost per m³</span><span class="stat"><b>74%</b>of emissions from the AnMBR</span></div>
+        <p>Emissions are on par with conventional plants and electricity use is far lower. The priority is clear: capture dissolved methane first, then trim downstream chemicals.</p></article>
+    </div>
+    <div class="now">
+      <div><span class="k">At larger scales</span><h3>The same tools for national systems</h3></div>
+      <div><ul><li>Benchmarked greenhouse gas emissions from US wastewater treatment, giving future studies a baseline for targeted reductions (Nature Water, 2025)</li><li>Showed that counting land clearing raises minerals’ life-cycle emissions by around 10%</li><li>Projected the environmental impacts of future US cotton production and proposed a strategy hierarchy for more sustainable production</li></ul>
+        <p style="margin-top:10px">At Oxford, this pillar will test adaptation strategies for wastewater infrastructure and their associated impacts.</p></div>
+    </div>
+      <a class="back" href="#research">↑ Back to the three pillars</a>
+    </section>
+
+    <!-- PILLAR DETAIL: DECISION -->
+    <section class="pd" id="p-decision">
+    <div class="pd-hero">
+      <div><span class="k">Pillar 03</span><h2>Decision</h2><p class="q">What should we do?</p><p>Use multi-objective optimisation to find designs and changes that balance cost, sustainability and resilience, rather than optimising just one of them. Because the future is uncertain, the aim is decisions that still hold when conditions change.</p></div>
+      <img src="my_folder/jwpe_sst.jpg" alt="Uncertainty analysis of a secondary settling tank model using polynomial chaos expansion" loading="lazy">
+    </div>
+    <h3 class="group">Methods</h3>
+    <div class="mgrid">
+      <article class="mcard"><span class="n">01</span><h4>Uncertainty analysis</h4>
+        <p>Arbitrary polynomial chaos expansion as a surrogate model: as effective as Monte Carlo simulation but far more efficient, applied to a one-dimensional secondary settling tank model and to hybrid streamflow models.</p>
+        <p class="src">Journal of Water Process Engineering, 2023 · Advances in Water Resources, 2022</p></article>
+      <article class="mcard"><span class="n">02</span><h4>Multi-objective optimisation</h4>
+        <p>Searching for designs and adaptation options that trade off cost, environmental impact and performance, using LCA and TEA results as objectives.</p></article>
+      <article class="mcard"><span class="n">03</span><h4>Future climate</h4>
+        <p>Statistical and machine learning downscaling of climate projections, and hydrological modelling of how climate and land-use change shape the water entering our systems.</p></article>
+    </div>
+    <div class="now">
+      <div><span class="k">Now at Oxford</span><h3>A strategy hierarchy under uncertainty</h3></div>
+      <div><p>The final objective of my Marie Skłodowska-Curie project links predicted influent under climate change to treatment plant simulations, then uses multi-objective optimisation with LCA and TEA to rank adaptation strategies for wastewater infrastructure.</p></div>
+    </div>
+      <a class="back" href="#research">↑ Back to the three pillars</a>
+    </section>
   </section>
 </div>
 
@@ -552,23 +687,40 @@ document.getElementById("highlights").innerHTML = PUBS.filter(function (p) { ret
     '<h3>' + esc(p.t) + '</h3><p class="v">' + esc(p.v) + '</p></div></a>';
 }).join("");
 
-/* Home: arrow appears when the pointer is in the bottom quarter of the screen near the top of the page */
+/* Down arrows (Home and Research): appear when the pointer is in the bottom quarter of the screen
+   near the top of the page; always shown on touch screens. Home goes to Selected publications,
+   Research goes to the first pillar's details. */
 (function () {
-  var down = document.getElementById("down");
+  var downs = document.querySelectorAll(".down");
   document.addEventListener("mousemove", function (e) {
     var near = e.clientY > window.innerHeight * 0.75 && window.scrollY < window.innerHeight * 0.5;
-    down.classList.toggle("show", near);
+    downs.forEach(function (d) { d.classList.toggle("show", near); });
   });
-  document.addEventListener("mouseleave", function () { down.classList.remove("show"); });
+  document.addEventListener("mouseleave", function () { downs.forEach(function (d) { d.classList.remove("show"); }); });
   window.addEventListener("scroll", function () {
-    if (window.scrollY > window.innerHeight * 0.5) down.classList.remove("show");
+    var far = window.scrollY > window.innerHeight * 0.5;
+    downs.forEach(function (d) { if (far) d.classList.remove("show"); d.classList.toggle("away", far); });
   }, { passive: true });
-  down.addEventListener("click", function () {
-    down.classList.remove("show");
-    var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("selected").scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  downs.forEach(function (d) {
+    d.addEventListener("click", function () {
+      d.classList.remove("show");
+      if (d.dataset.pillar) { toPillar(d.dataset.pillar); return; }
+      var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById(d.dataset.target).scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    });
   });
 })();
+
+/* One publication in a list (Publications tab and pillar pages) */
+function pubItem(p) {
+  return '<li class="p"><span class="yr">' + p.y + '</span><div>' +
+    '<h3>' + esc(p.t) + '</h3>' +
+    '<p class="au">' + authors(p.a) + '</p>' +
+    '<p class="meta"><i>' + esc(p.v) + '</i>' +
+    (p.link ? '<a href="' + p.link + '">' + LINK_ICON + (p.linkLabel || "DOI") + '</a>' : '') +
+    (p.note ? '<span class="flag">' + esc(p.note) + '</span>' : '') +
+    '</p></div></li>';
+}
 
 /* Publication list with search and filter */
 var state = { f: "all", q: "" };
@@ -583,15 +735,7 @@ function renderPubs() {
   var html = GROUPS.map(function (g) {
     var items = list.filter(function (p) { return p.type === g[0]; });
     if (!items.length) return "";
-    return '<section><h3 class="group">' + g[1] + '</h3><ol class="plist">' + items.map(function (p) {
-      return '<li class="p"><span class="yr">' + p.y + '</span><div>' +
-        '<h3>' + esc(p.t) + '</h3>' +
-        '<p class="au">' + authors(p.a) + '</p>' +
-        '<p class="meta"><i>' + esc(p.v) + '</i>' +
-        (p.link ? '<a href="' + p.link + '">' + LINK_ICON + (p.linkLabel || "DOI") + '</a>' : '') +
-        (p.note ? '<span class="flag">' + esc(p.note) + '</span>' : '') +
-        '</p></div></li>';
-    }).join("") + '</ol></section>';
+    return '<section><h3 class="group">' + g[1] + '</h3><ol class="plist">' + items.map(pubItem).join("") + '</ol></section>';
   }).join("");
   document.getElementById("plist").innerHTML = html || '<p class="empty">No publications match that search.</p>';
 }
@@ -606,21 +750,52 @@ document.querySelectorAll(".filters button").forEach(function (b) {
 renderPubs();
 document.getElementById("cofirst").hidden = !PUBS.some(function (p) { return p.a.indexOf("†") !== -1; });
 
-/* Hash routing: #home, #research, #publications, #resume, #contact */
+/* Hash routing: #home, #research (+ #assessment, #transition, #decision), #publications, #resume, #contact */
 var VIEWS = ["home", "research", "publications", "resume", "contact"];
+var PILLARS = ["assessment", "transition", "decision"];
+/* #assessment, #transition and #decision open Research and scroll to that pillar's section */
+function toPillar(k, instant) {
+  var el = document.getElementById("p-" + k);
+  var smooth = !instant && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Land the pillar banner just below the sticky header, whatever its height (it is taller on phones) */
+  var banner = el.querySelector(".pd-hero"), head = document.querySelector("header");
+  var y = banner.getBoundingClientRect().top + window.scrollY - head.offsetHeight - 16;
+  window.scrollTo({ top: y, behavior: smooth ? "smooth" : "auto" });
+}
 function route() {
   var v = location.hash.replace("#", "");
+  var pillar = PILLARS.indexOf(v) !== -1 ? v : null;
+  if (pillar) v = "research";
   if (VIEWS.indexOf(v) === -1) v = "home";
+  var wasHidden = document.getElementById("v-" + v).hidden;
   VIEWS.forEach(function (n) { document.getElementById("v-" + n).hidden = n !== v; });
   document.querySelectorAll("nav.menu a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + v); });
-  window.scrollTo(0, 0);
+  /* Coming from another tab or a fresh load: jump straight there; already on Research: glide */
+  if (pillar) { if (wasHidden) setTimeout(function () { toPillar(pillar, true); }, 30); else toPillar(pillar); }
+  else window.scrollTo(0, 0);
   document.body.classList.toggle("home", v === "home");
   var vid = document.getElementById("homevid");
   if (v === "home" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { var pr = vid.play(); if (pr) pr.catch(function () {}); }
   else vid.pause();
 }
 window.addEventListener("hashchange", route);
+/* Clicking a pillar whose hash is already in the address bar fires no hashchange, so scroll here too */
+document.querySelectorAll("a.col").forEach(function (a) {
+  a.addEventListener("click", function () {
+    if (a.getAttribute("href") === location.hash) toPillar(location.hash.slice(1));
+  });
+});
+document.querySelectorAll("a.back").forEach(function (a) {
+  a.addEventListener("click", function () {
+    if (location.hash === "#research") window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
 route();
+/* After images load the page is taller, so settle a direct pillar link again */
+window.addEventListener("load", function () {
+  var k = location.hash.slice(1);
+  if (PILLARS.indexOf(k) !== -1) toPillar(k, true);
+});
 
 /* Background: slow, layered water waves along the lower part of the screen.
    Edit WAVES to change the look: y = resting height (0 top … 1 bottom), amp = wave height in px,
